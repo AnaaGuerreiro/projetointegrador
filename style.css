@@ -1,0 +1,244 @@
+:root {
+    --rosa-claro: #fce4ec;
+    --rosa-medio: #f48fb1;
+    --rosa-escuro: #e91e63;
+    --cinza-escuro: #333;
+    --background-section-light: #fff;
+    --background-section-dark: #f0f0f0;
+}
+
+/* Base e Tipografia */
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: var(--rosa-claro);
+    color: var(--cinza-escuro);
+    scroll-behavior: smooth; /* Para a rolagem suave do menu */
+}
+
+/* Cabeçalho e Navegação */
+header {
+    background-color: white;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1em 2em;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+nav h1 {
+    font-size: 1.5em;
+    color: var(--rosa-escuro);
+    margin: 0;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 1.5em;
+    margin: 0;
+    padding: 0;
+}
+
+nav ul a {
+    text-decoration: none;
+    color: var(--cinza-escuro);
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+nav ul a:hover {
+    color: var(--rosa-escuro);
+}
+
+/* Seção de Destaque (Hero) */
+.hero {
+    text-align: center;
+    padding: 6em 2em;
+    background-color: var(--rosa-medio);
+    color: white;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero h2 {
+    font-size: clamp(2em, 5vw, 3.5em);
+    margin-bottom: 0.5em;
+}
+
+.hero p {
+    font-size: clamp(1em, 2vw, 1.2em);
+    max-width: 800px;
+    margin: 0 auto 2em;
+}
+
+.cta-button {
+    background-color: var(--rosa-escuro);
+    color: white;
+    padding: 0.8em 1.8em;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: background-color 0.3s ease;
+}
+
+.cta-button:hover {
+    background-color: #d81b60;
+}
+
+/* Seções de Conteúdo */
+.content-section {
+    padding: 4em 2em;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+/* Alternar cores de fundo para as seções */
+.content-section:nth-of-type(odd) {
+    background-color: var(--background-section-light);
+}
+
+.content-section:nth-of-type(even) {
+    background-color: var(--background-section-dark);
+}
+
+.content-section h2 {
+    text-align: center;
+    font-size: 2.5em;
+    color: var(--rosa-escuro);
+    margin-bottom: 1em;
+}
+
+/* Cards de Fatores Predisponentes */
+.cards-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2em;
+    margin-top: 2em;
+}
+
+.card {
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    padding: 2em;
+    max-width: 300px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+}
+
+.card h3 {
+    color: var(--rosa-escuro);
+    margin-top: 0;
+}
+
+/* Layout para o Caso Clínico */
+.case-study-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2em;
+    align-items: center;
+    margin-top: 2em;
+}
+
+@media (min-width: 768px) {
+    .case-study-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+.case-study-image {
+    text-align: center;
+}
+
+.case-study-image img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.image-caption {
+    font-size: 0.8em;
+    color: #666;
+    margin-top: 0.5em;
+}
+
+/* Estilos para o layout de conteúdo com imagem */
+.content-with-image {
+    display: flex;
+    flex-direction: column; /* Coluna em telas pequenas */
+    gap: 2em;
+    align-items: center;
+    margin-top: 2em;
+}
+
+@media (min-width: 768px) {
+    .content-with-image {
+        flex-direction: row; /* Linha em telas maiores */
+        justify-content: space-between;
+    }
+    .content-with-image.reverse-order-on-mobile {
+        flex-direction: row-reverse; /* Inverte a ordem em telas maiores */
+    }
+}
+
+.text-content {
+    flex: 1;
+}
+
+.image-container {
+    flex: 1;
+    max-width: 400px; /* Limita o tamanho da imagem */
+    text-align: center;
+}
+
+.image-container img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.image-caption {
+    font-size: 0.9em;
+    color: #666;
+    margin-top: 0.5em;
+}
+
+/* Rodapé */
+footer {
+    text-align: center;
+    padding: 1.5em;
+    background-color: var(--rosa-medio);
+    color: white;
+}
+.social-links {
+    margin-top: 10px;
+    text-align: center;
+}
+
+.social-links a {
+    color: #E4405F; /* cor do Instagram */
+    font-size: 2rem; /* tamanho do ícone */
+    transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.social-links a:hover {
+    color: #b63150;
+    transform: scale(1.2);
+}
